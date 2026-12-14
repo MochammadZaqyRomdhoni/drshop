@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRS DIGITAL — Solusi Digital, Skripsi IT, Website & Servis HP Amanah</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            drs: {
+              navy: '#0B2545',
+              navyDark: '#071930',
+              teal: '#00A896',
+              tealDark: '#00897B',
+              gold: '#F59E0B',
+              goldLight: '#FEF3C7',
+              bg: '#F8FAFC',
+            }
+          },
+          boxShadow: {
+            'soft': '0 12px 35px -5px rgba(11, 37, 69, 0.08)',
+            'glow-teal': '0 0 28px rgba(0, 168, 150, 0.35)',
+            'glow-gold': '0 0 32px rgba(245, 158, 11, 0.45)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #0B2545;
+      overflow-x: hidden;
+    }
+
+    /* Hero Background dengan pola sirkuit & cahaya hangat */
+    .hero-pattern {
+      background-color: #0B2545;
+      background-image: 
+        radial-gradient(circle at 12% 22%, rgba(0, 168, 150, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 86% 68%, rgba(245, 158, 11, 0.22) 0%, transparent 48%),
+        linear-gradient(135deg, #071930 0%, #0B2545 55%, #0E345E 100%);
+    }
+
+    /* Animasi Floating / Melayang Halus */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    .animate-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    /* Denyut Cahaya Emas (Aura Doa) */
+    @keyframes goldenPulse {
+      0%, 100% { opacity: 0.35; transform: scale(0.96); }
+      50% { opacity: 0.85; transform: scale(1.08); }
+    }
+    .golden-aura {
+      transform-origin: center;
+      animation: goldenPulse 3.2s ease-in-out infinite;
+    }
+
+    /* Aliran Sinyal Sirkuit Digital */
+    @keyframes circuitFlow {
+      0% { stroke-dashoffset: 120; }
+      100% { stroke-dashoffset: 0; }
+    }
+    .circuit-line {
+      stroke-dasharray: 12 6;
+      animation: circuitFlow 4s linear infinite;
+    }
+
+    /* Efek Shimmer pada Tombol Utama */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.32), transparent);
+      transform: skewX(-22deg);
+      animation: shimmerMove 3.2s infinite;
+    }
+    @keyframes shimmerMove {
+      0% { left: -120%; }
+      55%, 100% { left: 160%; }
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Transisi Dinamis Logo saat Halaman Bergeser */
+    #nav-logo-wrapper {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, background-color 0.3s ease;
+      will-change: transform;
+    }
+    #hero-logo-3d {
+      transition: transform 0.18s ease-out;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-drs-teal selection:text-white">
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-11/12 max-w-md"></div>
+
+  <!-- Sticky Navbar dengan Scroll-Linked Logo Animation -->
+  <header id="main-navbar" class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all duration-300">
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress" class="h-[3px] bg-gradient-to-r from-drs-navy via-drs-teal to-drs-gold w-0 transition-all duration-75"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div id="navbar-inner" class="flex items-center justify-between py-3 transition-all duration-300">
+        <!-- Brand Custom SVG Logo (Animasi Berputar/Bergeser saat Scroll) -->
+        <a href="#" class="flex items-center gap-3 group focus:outline-none">
+          <div id="nav-logo-wrapper" class="relative w-12 h-12 sm:w-13 sm:h-13 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center shadow-sm group-hover:shadow-glow-teal">
+            <!-- Detailed Custom SVG Logo: D (Stetoskop Medis), R (Siluet Doa + Cahaya Emas), S (Sirkuit Digital) -->
+            <svg id="nav-logo-svg" viewBox="0 0 140 140" class="w-11 h-11 transition-transform duration-200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo DRS DIGITAL">
+              <!-- Outer Rotating Tech Ring -->
+              <circle id="nav-tech-ring" cx="70" cy="70" r="63" stroke="#00A896" stroke-width="2" stroke-dasharray="10 6 3 6" stroke-opacity="0.55" />
+              <!-- Golden Prayer Aura behind R -->
+              <circle cx="70" cy="62" r="28" fill="#F59E0B" class="golden-aura" />
+
+              <!-- HURUF D: Stetoskop & Palang Medis -->
+              <path d="M18 38H32C42 38 49 45 49 56C49 67 42 74 32 74H18V38Z" stroke="#0B2545" stroke-width="6" stroke-linejoin="round" />
+              <!-- Simbol Plus Medis di dalam D -->
+              <path d="M30 50V62M24 56H36" stroke="#00A896" stroke-width="3.5" stroke-linecap="round" />
+              <!-- Selang Stetoskop melingkar -->
+              <path d="M22 38C22 29 34 29 34 38" stroke="#00A896" stroke-width="2.5" stroke-linecap="round" />
+
+              <!-- HURUF R: Siluet Orang Berdoa & Cahaya Emas -->
+              <path d="M58 74V38H71C78 38 82 42 82 49C82 55 78 59 71 59H58M70 59L83 74" stroke="#0B2545" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Siluet Tangan & Kepala Berdoa di sisi R -->
+              <circle cx="67" cy="46" r="3" fill="#F59E0B" />
+              <path d="M64 56L68 50L70 56" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- HURUF S: Jalur Sirkuit Digital & Jabat Tangan Amanah -->
+              <path d="M119 42C114 37 101 37 99 45C97 53 119 54 118 65C117 74 102 75 97 69" stroke="#00A896" stroke-width="6" stroke-linecap="round" />
+              <circle cx="119" cy="42" r="3.2" fill="#0B2545" />
+              <circle cx="97" cy="69" r="3.2" fill="#F59E0B" />
+
+              <!-- Jalur Sirkuit Bawah Bergerak -->
+              <path d="M20 90H50L57 82L65 98L73 90H120" stroke="#00A896" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" class="circuit-line" />
+              <circle cx="20" cy="90" r="3" fill="#0B2545" />
+              <circle cx="120" cy="90" r="3" fill="#F59E0B" />
+
+              <!-- Teks DIGITAL -->
+              <text x="70" y="116" text-anchor="middle" fill="#0B2545" font-family="Inter, sans-serif" font-weight="900" font-size="16" letter-spacing="3">DIGITAL</text>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-1.5">
+              <span class="text-xl font-black tracking-tight text-drs-navy">DRS</span>
+              <span class="text-xl font-black tracking-tight text-drs-teal">DIGITAL</span>
+            </div>
+            <span id="nav-subtitle" class="text-[11px] font-semibold text-slate-500 transition-all duration-300">Order Resmi WA: 0838-9773-1841</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden xl:flex items-center gap-5 text-xs font-bold text-slate-600">
+          <a href="#katalog" onclick="setCategory('all')" class="hover:text-drs-teal transition-colors">Semua Layanan</a>
+          <a href="#katalog" onclick="setCategory('capcut')" class="hover:text-drs-teal transition-colors">CapCut Pro</a>
+          <a href="#katalog" onclick="setCategory('nokos')" class="hover:text-drs-teal transition-colors">Nokos & WA</a>
+          <a href="#katalog" onclick="setCategory('sosmed')" class="hover:text-drs-teal transition-colors">Followers</a>
+          <a href="#katalog" onclick="setCategory('skripsi')" class="hover:text-drs-teal transition-colors">Jasa Skripsi</a>
+          <a href="#katalog" onclick="setCategory('website')" class="hover:text-drs-teal transition-colors">Website & IT</a>
+          <a href="#servis-hp" class="hover:text-drs-teal transition-colors">Servis HP</a>
+        </nav>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Cart Button -->
+          <button onclick="toggleCart(true)" class="relative p-2.5 sm:px-3.5 sm:py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-drs-navy font-bold text-xs sm:text-sm flex items-center gap-2 transition-all active:scale-95" aria-label="Buka Keranjang">
+            <svg class="w-5 h-5 text-drs-navy" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span class="hidden sm:inline">Keranjang</span>
+            <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-extrabold text-white bg-drs-teal rounded-full">0</span>
+          </button>
+
+          <!-- Exclusive WhatsApp Button (083897731841) -->
+          <a href="https://wa.me/6283897731841?text=Halo%20Admin%20DRS%20DIGITAL%2C%20saya%20ingin%20bertanya%20%26%20memesan%20layanan." target="_blank" rel="noopener noreferrer" class="btn-shimmer px-3.5 sm:px-4 py-2.5 rounded-xl bg-drs-teal hover:bg-drs-tealDark text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-sm hover:shadow-glow-teal transition-all active:scale-95">
+            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+            </svg>
+            <span class="hidden md:inline">Order WA: 0838-9773-1841</span>
+            <span class="md:hidden">Order WA</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-pattern text-white relative overflow-hidden">
+    <!-- Animated Background Decorative Orbs -->
+    <div id="hero-orb-1" class="absolute -top-20 -left-20 w-80 h-80 rounded-full bg-drs-teal/20 blur-3xl pointer-events-none"></div>
+    <div id="hero-orb-2" class="absolute bottom-0 right-0 w-96 h-96 rounded-full bg-drs-gold/15 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Hero Left Content -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left reveal-item">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-amber-300 text-xs sm:text-sm font-bold backdrop-blur-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-drs-gold animate-ping"></span>
+            <span>Pemesanan Eksklusif Hanya via WA Resmi: 0838-9773-1841</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
+            Solusi Digital, Skripsi IT, Website & <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 via-emerald-300 to-amber-300">Servis HP Terpercaya</span>
+          </h1>
+
+          <p class="text-slate-200 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Melayani dengan ketelitian medis & amanah doa: <strong>CapCut Pro</strong>, <strong>Nokos & Jasa Daftar WA</strong>, <strong>Tambah Followers</strong>, <strong>Jasa Pembuatan Skripsi & Project IT</strong>, <strong>Pembuatan Website</strong>, hingga <strong>Servis Smartphone</strong>.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+            <a href="#katalog" class="btn-shimmer w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-drs-teal hover:bg-drs-tealDark text-white font-bold text-sm sm:text-base shadow-lg shadow-teal-950/40 flex items-center justify-center gap-2 transition-all active:scale-95">
+              <span>Jelajahi 6 Kategori Layanan</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+            <a href="https://wa.me/6283897731841?text=Halo%20Admin%20DRS%20DIGITAL%2C%20saya%20ingin%20konsultasi%20pemesanan%20layanan." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-sm sm:text-base backdrop-blur-sm flex items-center justify-center gap-2 transition-all active:scale-95">
+              <span class="text-amber-300">💬</span>
+              <span>Chat Langsung 0838-9773-1841</span>
+            </a>
+          </div>
+
+          <!-- 4 Pillars Banner -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-white/10 text-left">
+            <div class="bg-white/5 hover:bg-white/10 transition-colors rounded-2xl p-3 border border-white/10">
+              <div class="text-amber-300 font-bold text-sm">⚡ Respon Cepat</div>
+              <p class="text-xs text-slate-300 mt-1">Langsung terhubung ke WA admin utama</p>
+            </div>
+            <div class="bg-white/5 hover:bg-white/10 transition-colors rounded-2xl p-3 border border-white/10">
+              <div class="text-teal-300 font-bold text-sm">🎓 Skripsi & IT</div>
+              <p class="text-xs text-slate-300 mt-1">Bimbingan coding & web sampai ACC</p>
+            </div>
+            <div class="bg-white/5 hover:bg-white/10 transition-colors rounded-2xl p-3 border border-white/10">
+              <div class="text-amber-300 font-bold text-sm">🛡️ 100% Amanah</div>
+              <p class="text-xs text-slate-300 mt-1">Transaksi hanya via nomor resmi kami</p>
+            </div>
+            <div class="bg-white/5 hover:bg-white/10 transition-colors rounded-2xl p-3 border border-white/10">
+              <div class="text-teal-300 font-bold text-sm">🔧 Servis Teliti</div>
+              <p class="text-xs text-slate-300 mt-1">Diagnosa akurat & bergaransi penuh</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Right Interactive 3D Logo Emblem & Shortcut Card -->
+        <div class="lg:col-span-5 reveal-item">
+          <div id="hero-logo-3d" class="animate-float bg-white text-drs-navy rounded-3xl p-6 sm:p-7 shadow-2xl border border-slate-100 relative">
+            <div class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-gradient-to-r from-drs-gold to-amber-600 text-white text-xs font-extrabold shadow">
+              100% Order via WA 0838-9773-1841
+            </div>
+
+            <!-- Interactive Emblem Showcase -->
+            <div class="flex flex-col sm:flex-row items-center gap-4 pb-5 mb-5 border-b border-slate-100 text-center sm:text-left">
+              <div id="hero-emblem-box" class="w-24 h-24 rounded-3xl bg-gradient-to-br from-slate-50 to-teal-50/60 border border-slate-200 flex items-center justify-center shrink-0 shadow-glow-gold relative">
+                <svg id="hero-emblem-svg" viewBox="0 0 140 140" class="w-20 h-20 transition-transform duration-300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle id="hero-outer-ring" cx="70" cy="70" r="63" stroke="#00A896" stroke-width="2" stroke-dasharray="10 6 3 6" stroke-opacity="0.65" />
+                  <circle cx="70" cy="62" r="28" fill="#F59E0B" class="golden-aura" />
+                  <!-- D Medis -->
+                  <path d="M18 38H32C42 38 49 45 49 56C49 67 42 74 32 74H18V38Z" stroke="#0B2545" stroke-width="6" stroke-linejoin="round" />
+                  <path d="M30 50V62M24 56H36" stroke="#00A896" stroke-width="3.5" stroke-linecap="round" />
+                  <path d="M22 38C22 29 34 29 34 38" stroke="#00A896" stroke-width="2.5" stroke-linecap="round" />
+                  <!-- R Doa -->
+                  <path d="M58 74V38H71C78 38 82 42 82 49C82 55 78 59 71 59H58M70 59L83 74" stroke="#0B2545" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="67" cy="46" r="3" fill="#F59E0B" />
+                  <path d="M64 56L68 50L70 56" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                  <!-- S Sirkuit -->
+                  <path d="M119 42C114 37 101 37 99 45C97 53 119 54 118 65C117 74 102 75 97 69" stroke="#00A896" stroke-width="6" stroke-linecap="round" />
+                  <circle cx="119" cy="42" r="3.2" fill="#0B2545" />
+                  <circle cx="97" cy="69" r="3.2" fill="#F59E0B" />
+                  <!-- Circuit Pulse -->
+                  <path d="M20 90H50L57 82L65 98L73 90H120" stroke="#00A896" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" class="circuit-line" />
+                  <text x="70" y="116" text-anchor="middle" fill="#0B2545" font-family="Inter, sans-serif" font-weight="900" font-size="16" letter-spacing="3">DIGITAL</text>
+                </svg>
+              </div>
+              <div>
+                <h2 class="font-black text-lg text-drs-navy">DRS DIGITAL OFFICIAL</h2>
+                <p class="text-xs text-slate-500 leading-relaxed mt-1">
+                  Filosofi <strong>Medis (Teliti)</strong>, <strong>Doa (Amanah)</strong> & <strong>Sirkuit (Teknologi)</strong> untuk solusi digital & akademik terbaik Anda.
+                </p>
+              </div>
+            </div>
+
+            <!-- 6 Quick Category Shortcuts -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="jumpToCategory('capcut')" class="p-3 rounded-2xl bg-slate-50 hover:bg-teal-50 border border-slate-200/80 hover:border-drs-teal transition-all text-left group">
+                <div class="text-lg">🎬</div>
+                <div class="font-bold text-xs sm:text-sm text-drs-navy group-hover:text-drs-teal mt-1">CapCut Pro</div>
+                <div class="text-[11px] text-slate-500">Mulai Rp 15rb</div>
+              </button>
+
+              <button onclick="jumpToCategory('nokos')" class="p-3 rounded-2xl bg-slate-50 hover:bg-teal-50 border border-slate-200/80 hover:border-drs-teal transition-all text-left group">
+                <div class="text-lg">📱</div>
+                <div class="font-bold text-xs sm:text-sm text-drs-navy group-hover:text-drs-teal mt-1">Nokos & Daftar WA</div>
+                <div class="text-[11px] text-slate-500">Mulai Rp 10rb</div>
+              </button>
+
+              <button onclick="jumpToCategory('sosmed')" class="p-3 rounded-2xl bg-slate-50 hover:bg-teal-50 border border-slate-200/80 hover:border-drs-teal transition-all text-left group">
+                <div class="text-lg">📈</div>
+                <div class="font-bold text-xs sm:text-sm text-drs-navy group-hover:text-drs-teal mt-1">Tambah Followers</div>
+                <div class="text-[11px] text-slate-500">IG, TikTok, Shopee</div>
+              </button>
+
+              <button onclick="jumpToCategory('skripsi')" class="p-3 rounded-2xl bg-amber-50/70 hover:bg-amber-100/70 border border-amber-200 hover:border-drs-gold transition-all text-left group">
+                <div class="text-lg">🎓</div>
+                <div class="font-bold text-xs sm:text-sm text-drs-navy group-hover:text-amber-700 mt-1">Jasa Skripsi IT</div>
+                <div class="text-[11px] text-slate-600">Web, Android, AI</div>
+              </button>
+
+              <button onclick="jumpToCategory('website')" class="p-3 rounded-2xl bg-amber-50/70 hover:bg-amber-100/70 border border-amber-200 hover:border-drs-gold transition-all text-left group">
+                <div class="text-lg">🌐</div>
+                <div class="font-bold text-xs sm:text-sm text-drs-navy group-hover:text-amber-700 mt-1">Website & Project IT</div>
+                <div class="text-[11px] text-slate-600">Company, Toko, Bot</div>
+              </button>
+
+              <a href="#servis-hp" class="p-3 rounded-2xl bg-slate-50 hover:bg-teal-50 border border-slate-200/80 hover:border-drs-teal transition-all text-left group">
+                <div class="text-lg">🔧</div>
+                <div class="font-bold text-xs sm:text-sm text-drs-navy group-hover:text-drs-teal mt-1">Jasa Servis HP</div>
+                <div class="text-[11px] text-slate-500">LCD, Baterai, IC</div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Notice Banner: Exclusive WhatsApp Ordering -->
+  <div class="bg-amber-50 border-b border-amber-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-drs-navy">
+        <span class="px-2 py-0.5 rounded-md bg-drs-gold text-white font-extrabold text-[11px]">INFO PENTING</span>
+        <span>Demi keamanan transaksi & konsultasi langsung, seluruh pemesanan <strong>HANYA dilayani melalui WhatsApp resmi 0838-9773-1841</strong>.</span>
+      </div>
+      <a href="https://wa.me/6283897731841?text=Halo%20Admin%20DRS%20DIGITAL%2C%20saya%20ingin%20konfirmasi%20order." target="_blank" rel="noopener noreferrer" class="text-xs font-extrabold text-drs-teal hover:underline shrink-0">
+        Hubungi 0838-9773-1841 →
+      </a>
+    </div>
+  </div>
+
+  <!-- Katalog Produk & Layanan Section -->
+  <section id="katalog" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 reveal-item">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-drs-teal bg-teal-50 px-3 py-1 rounded-full border border-teal-200/70">Katalog Resmi DRS DIGITAL</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-drs-navy mt-2">Pilih Produk & Layanan Digital</h2>
+        <p class="text-sm sm:text-base text-slate-500 mt-1">Klik <strong>Beli di WA</strong> untuk langsung terhubung ke WhatsApp <strong>0838-9773-1841</strong>, atau kumpulkan di keranjang terlebih dahulu.</p>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="relative w-full md:w-80">
+        <input 
+          type="text" 
+          id="search-input" 
+          oninput="renderProducts()" 
+          placeholder="Cari CapCut, Nokos, Skripsi, Website..." 
+          class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-drs-teal focus:border-transparent shadow-sm"
+        />
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Category Filter Tabs -->
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-6 reveal-item" id="category-tabs">
+      <button data-cat="all" onclick="setCategory('all')" class="cat-btn active shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all bg-drs-navy text-white shadow-sm">
+        Semua Layanan
+      </button>
+      <button data-cat="capcut" onclick="setCategory('capcut')" class="cat-btn shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:border-drs-teal">
+        🎬 CapCut Pro
+      </button>
+      <button data-cat="nokos" onclick="setCategory('nokos')" class="cat-btn shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:border-drs-teal">
+        📱 Nomor Virtual & Daftar WA
+      </button>
+      <button data-cat="sosmed" onclick="setCategory('sosmed')" class="cat-btn shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:border-drs-teal">
+        📈 Tambah Followers
+      </button>
+      <button data-cat="skripsi" onclick="setCategory('skripsi')" class="cat-btn shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:border-drs-teal">
+        🎓 Jasa Pembuatan Skripsi
+      </button>
+      <button data-cat="website" onclick="setCategory('website')" class="cat-btn shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:border-drs-teal">
+        🌐 Website & Project IT
+      </button>
+      <button data-cat="servis" onclick="setCategory('servis')" class="cat-btn shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:border-drs-teal">
+        🔧 Servis HP
+      </button>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Rendered via JavaScript -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden text-center py-14 bg-white rounded-3xl border border-slate-200/80 mt-4">
+      <div class="text-4xl mb-3">🔍</div>
+      <h3 class="text-lg font-bold text-drs-navy">Layanan tidak ditemukan</h3>
+      <p class="text-sm text-slate-500 mt-1">Coba kata kunci lain atau konsultasikan kebutuhan custom Anda langsung via WA.</p>
+      <div class="flex flex-wrap items-center justify-center gap-3 mt-4">
+        <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-slate-100 text-drs-navy text-sm font-bold hover:bg-slate-200 transition-all">
+          Reset Filter
+        </button>
+        <a href="https://wa.me/6283897731841?text=Halo%20Admin%20DRS%20DIGITAL%2C%20saya%20ingin%20tanya%20layanan%20custom." target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-drs-teal text-white text-sm font-bold hover:bg-drs-tealDark transition-all">
+          Tanya Admin di WA
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dedicated Section: Jasa Pembuatan Skripsi, Website & Project IT -->
+  <section id="skripsi-it" class="py-14 sm:py-20 bg-drs-navy text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-10 items-center reveal-item">
+        <div class="lg:col-span-6 space-y-5">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
+            🎓 Divisi Akademik & Software Engineering
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-black leading-tight">
+            Jasa Pembuatan Skripsi IT, Website & Project Custom
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Bingung coding aplikasi skripsi atau butuh sistem website untuk bisnis & tugas kuliah? Tim developer <strong>DRS DIGITAL</strong> siap membantu dari perancangan sistem, pembuatan aplikasi, hingga bimbingan penjelasan alur kode sampai sidang selesai!
+          </p>
+
+          <div class="grid sm:grid-cols-2 gap-3.5 pt-2">
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+              <div class="text-teal-300 font-bold text-sm">💻 Aplikasi Skripsi & TA</div>
+              <p class="text-xs text-slate-300 mt-1">Web (Laravel, React, PHP), Android, IoT, Sistem Pakar, SPK & Data Mining/AI.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+              <div class="text-amber-300 font-bold text-sm">🌐 Website Profesional</div>
+              <p class="text-xs text-slate-300 mt-1">Company Profile, Toko Online, Landing Page UMKM, & Sistem Kasir (POS).</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+              <div class="text-teal-300 font-bold text-sm">🤖 Bot & Otomatisasi</div>
+              <p class="text-xs text-slate-300 mt-1">Bot WhatsApp Auto-Reply, Bot Telegram, Web Scraping & API Integration.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+              <div class="text-amber-300 font-bold text-sm">📖 Full Source Code & Bimbingan</div>
+              <p class="text-xs text-slate-300 mt-1">Revisi fleksibel sesuai catatan dosen pembimbing + penjelasan struktur kode.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Konsultasi Project IT & Skripsi langsung ke WA 083897731841 -->
+        <div class="lg:col-span-6 bg-white text-drs-navy rounded-3xl p-6 sm:p-8 shadow-2xl">
+          <h3 class="text-lg sm:text-xl font-black text-drs-navy mb-1">Konsultasi Skripsi / Project IT</h3>
+          <p class="text-xs text-slate-500 mb-5">Kirim detail judul atau kebutuhan project Anda langsung ke WhatsApp <strong>0838-9773-1841</strong>.</p>
+
+          <form onsubmit="submitProjectToWA(event)" class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Anda *</label>
+                <input type="text" id="proj-name" required placeholder="Nama mahasiswa / klien" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-drs-teal" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Jenis Project *</label>
+                <select id="proj-type" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-drs-teal">
+                  <option value="Aplikasi Skripsi / Tugas Akhir">Aplikasi Skripsi / Tugas Akhir</option>
+                  <option value="Website Company Profile / UMKM">Website Company Profile / UMKM</option>
+                  <option value="Website Toko Online / E-Commerce">Website Toko Online / E-Commerce</option>
+                  <option value="Sistem Informasi / Kasir (POS)">Sistem Informasi / Kasir (POS)</option>
+                  <option value="Project IT / Tugas Kuliah / Bot">Project IT / Tugas Kuliah / Bot</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Teknologi / Bahasa (Opsional)</label>
+                <input type="text" id="proj-tech" placeholder="Contoh: PHP/Laravel, React, Python, IoT" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-drs-teal" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Target Deadline</label>
+                <input type="text" id="proj-deadline" placeholder="Contoh: 2 Minggu / Bulan Depan" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-drs-teal" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Judul Skripsi / Deskripsi Fitur yang Dibutuhkan *</label>
+              <textarea id="proj-desc" rows="3" required placeholder="Tuliskan judul skripsi, metode yang dipakai (misal: SAW, Naive Bayes, CNN), atau fitur website..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-drs-teal"></textarea>
+            </div>
+
+            <button type="submit" class="btn-shimmer w-full py-3.5 px-6 rounded-2xl bg-drs-teal hover:bg-drs-tealDark text-white font-extrabold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2 transition-all active:scale-95">
+              <span>Kirim Detail & Tanya Harga di WA (0838-9773-1841)</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Smartphone Repair Estimator & Booking Section -->
+  <section id="servis-hp" class="py-14 sm:py-20 bg-white border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-start reveal-item">
+        <!-- Left Info -->
+        <div class="lg:col-span-5 space-y-5">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700 bg-amber-100 px-3 py-1 rounded-full">
+            Klinik & Spesialis Servis HP
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-drs-navy leading-tight">
+            Cek Estimasi Biaya & Booking Servis HP
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Seperti dokter yang memeriksa pasien dengan teliti, teknisi <strong>DRS DIGITAL</strong> mendiagnosis kerusakan HP Anda secara akurat sebelum pengerjaan. Konsultasi langsung via WA <strong>0838-9773-1841</strong>.
+          </p>
+
+          <div class="space-y-3 pt-2">
+            <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+              <div class="w-9 h-9 rounded-xl bg-teal-100 text-drs-teal flex items-center justify-center font-bold shrink-0">✓</div>
+              <div>
+                <h4 class="font-bold text-sm text-drs-navy">Bisa Ditunggu & Transparan</h4>
+                <p class="text-xs text-slate-500 mt-0.5">Ganti LCD, baterai, dan konektor cas rata-rata selesai dalam 30–90 menit.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+              <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold shrink-0">✓</div>
+              <div>
+                <h4 class="font-bold text-sm text-drs-navy">Garansi Servis hingga 30 Hari</h4>
+                <p class="text-xs text-slate-500 mt-0.5">Komponen sparepart berkualitas (Original / OEM Grade A) dengan garansi jelas.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+              <div class="w-9 h-9 rounded-xl bg-blue-100 text-drs-navy flex items-center justify-center font-bold shrink-0">✓</div>
+              <div>
+                <h4 class="font-bold text-sm text-drs-navy">Privasi Data Terjaga 100%</h4>
+                <p class="text-xs text-slate-500 mt-0.5">Kami menjunjung tinggi amanah; data pribadi di perangkat Anda tidak akan dibuka.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Form -->
+        <div class="lg:col-span-7 bg-drs-bg rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-soft">
+          <h3 class="text-lg font-black text-drs-navy mb-5 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-drs-navy text-white flex items-center justify-center text-sm">🔧</span>
+            Formulir Diagnosa & Estimasi Servis HP
+          </h3>
+
+          <form id="repair-form" onsubmit="submitRepairToWA(event)" class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Merek Smartphone *</label>
+                <select id="hp-brand" onchange="updateRepairEstimate()" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-drs-teal">
+                  <option value="Xiaomi / Redmi / Poco">Xiaomi / Redmi / Poco</option>
+                  <option value="Samsung">Samsung</option>
+                  <option value="Oppo">Oppo</option>
+                  <option value="Vivo">Vivo</option>
+                  <option value="Realme">Realme</option>
+                  <option value="Infinix / Tecno / Itel">Infinix / Tecno / Itel</option>
+                  <option value="iPhone (Apple)">iPhone (Apple)</option>
+                  <option value="Merek Lainnya">Merek Lainnya</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Tipe / Seri HP *</label>
+                <input type="text" id="hp-model" required placeholder="Contoh: Redmi Note 12 / iPhone 11" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-drs-teal" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Jenis Kerusakan / Keluhan *</label>
+              <select id="hp-issue" onchange="updateRepairEstimate()" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-drs-teal">
+                <option value="lcd">Ganti LCD / Layar Pecah / Bergaris / Blank</option>
+                <option value="baterai">Ganti Baterai (Kembung / Cepat Habis / Drop)</option>
+                <option value="charger">Konektor Cas Rusak / Tidak Mengisi Daya</option>
+                <option value="software">Flashing / Bootloop / Lupa Pola & Akun Google (FRP)</option>
+                <option value="matot">HP Mati Total / Kena Air / Servis IC Mesin</option>
+                <option value="speaker">Ganti Speaker / Mic / Kamera / Tombol Power</option>
+              </select>
+            </div>
+
+            <!-- Dynamic Estimate Result Box -->
+            <div class="p-4 rounded-2xl bg-white border border-teal-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <span class="text-xs font-semibold text-slate-500">Estimasi Biaya Perbaikan:</span>
+                <div id="estimate-price" class="text-xl font-black text-drs-teal mt-0.5">Rp 180.000 – Rp 450.000</div>
+              </div>
+              <div class="sm:text-right">
+                <span class="text-xs font-semibold text-slate-500">Estimasi Pengerjaan:</span>
+                <div id="estimate-time" class="text-sm font-bold text-drs-navy mt-0.5">± 45 – 60 Menit (Bisa Ditunggu)</div>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Anda *</label>
+                <input type="text" id="hp-customer" required placeholder="Masukkan nama Anda" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-drs-teal" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Metode Layanan</label>
+                <select id="hp-method" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-drs-teal">
+                  <option value="Datang Langsung ke Konter">Datang Langsung ke Konter</option>
+                  <option value="Antar-Jemput Kurir / Ojol">Antar-Jemput Kurir / Ojol</option>
+                  <option value="Kirim Ekspedisi (Luar Kota)">Kirim Ekspedisi (Luar Kota)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Catatan Tambahan (Opsional)</label>
+              <textarea id="hp-notes" rows="2" placeholder="Ceritakan kronologi kerusakan HP Anda..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-drs-teal"></textarea>
+            </div>
+
+            <button type="submit" class="btn-shimmer w-full py-3.5 px-6 rounded-2xl bg-drs-navy hover:bg-drs-navyDark text-white font-extrabold text-sm sm:text-base shadow-md flex items-center justify-center gap-2 transition-all active:scale-95">
+              <span>Booking Servis via WA (0838-9773-1841)</span>
+              <svg class="w-5 h-5 text-teal-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials & FAQ Section -->
+  <section class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-10 reveal-item">
+      <span class="text-xs font-extrabold uppercase tracking-wider text-drs-teal bg-teal-50 px-3 py-1 rounded-full">Kepercayaan Pelanggan</span>
+      <h2 class="text-2xl sm:text-3xl font-black text-drs-navy mt-2">Testimoni Pelanggan DRS DIGITAL</h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 mb-16 reveal-item">
+      <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-soft hover:-translate-y-1 transition-transform">
+        <div class="flex items-center gap-1 text-amber-400 text-sm mb-3">★★★★★</div>
+        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+          "Alhamdulillah skripsi sistem informasi berbasis web saya selesai tepat waktu dan langsung ACC dosen! Dijelaskan alur kodingannya dengan sabar lewat WA."
+        </p>
+        <div class="flex items-center gap-3 pt-3 border-t border-slate-100">
+          <div class="w-9 h-9 rounded-full bg-drs-navy text-white font-bold text-xs flex items-center justify-center">AF</div>
+          <div>
+            <div class="text-sm font-bold text-drs-navy">Ahmad Fauzan</div>
+            <div class="text-xs text-slate-400">Mahasiswa Teknik Informatika • Jasa Skripsi</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-soft hover:-translate-y-1 transition-transform">
+        <div class="flex items-center gap-1 text-amber-400 text-sm mb-3">★★★★★</div>
+        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+          "Order CapCut Pro Private dan jasa daftar WA Bisnis langsung lewat WA adminnya cepat banget prosesnya, amanah dan bergaransi penuh."
+        </p>
+        <div class="flex items-center gap-3 pt-3 border-t border-slate-100">
+          <div class="w-9 h-9 rounded-full bg-drs-teal text-white font-bold text-xs flex items-center justify-center">SN</div>
+          <div>
+            <div class="text-sm font-bold text-drs-navy">Siti Nurhaliza</div>
+            <div class="text-xs text-slate-400">Owner Olshop • CapCut Pro & Nokos WA</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-soft hover:-translate-y-1 transition-transform">
+        <div class="flex items-center gap-1 text-amber-400 text-sm mb-3">★★★★★</div>
+        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+          "Ganti LCD HP di sini pengerjaannya rapi dan presisi, sekaligus dibuatkan website company profile usaha saya. Satu tempat untuk semua kebutuhan digital!"
+        </p>
+        <div class="flex items-center gap-3 pt-3 border-t border-slate-100">
+          <div class="w-9 h-9 rounded-full bg-amber-500 text-white font-bold text-xs flex items-center justify-center">DP</div>
+          <div>
+            <div class="text-sm font-bold text-drs-navy">Dimas Pratama</div>
+            <div class="text-xs text-slate-400">Pengusaha • Servis HP & Website</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ Accordion -->
+    <div class="max-w-3xl mx-auto reveal-item">
+      <h3 class="text-xl sm:text-2xl font-black text-drs-navy text-center mb-6">Pertanyaan yang Sering Diajukan (FAQ)</h3>
+      <div class="space-y-3" id="faq-list">
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+          <button onclick="toggleFaq(0)" class="w-full px-5 py-4 text-left font-bold text-sm sm:text-base text-drs-navy flex items-center justify-between">
+            <span>Bagaimana cara melakukan pemesanan di DRS DIGITAL?</span>
+            <span id="faq-icon-0" class="text-drs-teal text-xl font-bold">+</span>
+          </button>
+          <div id="faq-body-0" class="hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+            Semua pemesanan dilakukan <strong>secara eksklusif melalui WhatsApp resmi kami di 0838-9773-1841</strong>. Anda cukup menekan tombol <strong>"Beli di WA"</strong> pada layanan yang diinginkan atau mengumpulkan beberapa item di Keranjang lalu klik Checkout via WhatsApp.
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+          <button onclick="toggleFaq(1)" class="w-full px-5 py-4 text-left font-bold text-sm sm:text-base text-drs-navy flex items-center justify-between">
+            <span>Apakah Jasa Pembuatan Skripsi IT termasuk bimbingan & revisi?</span>
+            <span id="faq-icon-1" class="text-drs-teal text-xl font-bold">+</span>
+          </button>
+          <div id="faq-body-1" class="hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+            Ya! Setiap pembuatan aplikasi skripsi/tugas akhir sudah termasuk <strong>full source code, database, panduan instalasi, bimbingan penjelasan alur program</strong> (via chat/video call), serta garansi revisi program hingga siap sidang.
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+          <button onclick="toggleFaq(2)" class="w-full px-5 py-4 text-left font-bold text-sm sm:text-base text-drs-navy flex items-center justify-between">
+            <span>Apakah CapCut Pro, Nokos WA & Tambah Followers bergaransi?</span>
+            <span id="faq-icon-2" class="text-drs-teal text-xl font-bold">+</span>
+          </button>
+          <div id="faq-body-2" class="hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+            Tentu saja. CapCut Pro bergaransi penuh sesuai durasi langganan, Nokos dijamin kode OTP masuk, dan layanan Followers diproses aman tanpa memerlukan password akun Anda.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating WhatsApp Quick Button (Bottom Right) -->
+  <a href="https://wa.me/6283897731841?text=Halo%20Admin%20DRS%20DIGITAL%2C%20saya%20ingin%20order%20layanan." target="_blank" rel="noopener noreferrer" class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 px-4 py-3 rounded-full bg-drs-teal hover:bg-drs-tealDark text-white font-extrabold text-xs sm:text-sm shadow-2xl shadow-teal-950/40 hover:scale-105 transition-all" aria-label="Chat WhatsApp 083897731841">
+    <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24">
+      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+    </svg>
+    <span>Beli via WA: 0838-9773-1841</span>
+  </a>
+
+  <!-- Footer -->
+  <footer class="bg-drs-navyDark text-slate-300 border-t border-slate-800 pb-20 sm:pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+        <!-- Brand Column -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-white flex items-center justify-center">
+              <svg viewBox="0 0 140 140" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="70" cy="62" r="28" fill="#F59E0B" fill-opacity="0.3"/>
+                <path d="M18 38H32C42 38 49 45 49 56C49 67 42 74 32 74H18V38Z" stroke="#0B2545" stroke-width="6" stroke-linejoin="round"/>
+                <path d="M30 50V62M24 56H36" stroke="#00A896" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M58 74V38H71C78 38 82 42 82 49C82 55 78 59 71 59H58M70 59L83 74" stroke="#0B2545" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M119 42C114 37 101 37 99 45C97 53 119 54 118 65C117 74 102 75 97 69" stroke="#00A896" stroke-width="6" stroke-linecap="round"/>
+                <path d="M20 90H50L57 82L65 98L73 90H120" stroke="#00A896" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <span class="text-lg font-black text-white tracking-tight">DRS <span class="text-teal-400">DIGITAL</span></span>
+              <p class="text-xs text-slate-400">Amanah • Teliti • Profesional</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Layanan terpadu CapCut Pro, Nomor Virtual & Daftar WA, Tambah Followers, Jasa Pembuatan Skripsi IT, Pembuatan Website, serta Servis HP bergaransi.
+          </p>
+        </div>
+
+        <!-- Layanan -->
+        <div>
+          <h4 class="text-white font-bold text-sm mb-3">Kategori Layanan</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="#katalog" onclick="setCategory('capcut')" class="hover:text-teal-400 transition-colors">CapCut Pro Sharing & Private</a></li>
+            <li><a href="#katalog" onclick="setCategory('nokos')" class="hover:text-teal-400 transition-colors">Nomor Virtual (Nokos) & Daftar WA</a></li>
+            <li><a href="#katalog" onclick="setCategory('sosmed')" class="hover:text-teal-400 transition-colors">Jasa Tambah Followers & Likes</a></li>
+            <li><a href="#katalog" onclick="setCategory('skripsi')" class="hover:text-teal-400 transition-colors">Jasa Pembuatan Skripsi & Tugas Akhir</a></li>
+            <li><a href="#katalog" onclick="setCategory('website')" class="hover:text-teal-400 transition-colors">Jasa Pembuatan Website & Project IT</a></li>
+            <li><a href="#servis-hp" class="hover:text-teal-400 transition-colors">Servis HP Hardware & Software</a></li>
+          </ul>
+        </div>
+
+        <!-- Sistem Pemesanan Eksklusif -->
+        <div>
+          <h4 class="text-white font-bold text-sm mb-3">Sistem Pemesanan Resmi</h4>
+          <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+            <div class="text-xs font-bold text-amber-300">🔒 Eksklusif via WhatsApp</div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Kami tidak menggunakan sistem pembayaran otomatis pihak ketiga di website. Semua deal, konsultasi, dan instruksi pembayaran resmi hanya melalui nomor WhatsApp admin kami.
+            </p>
+          </div>
+        </div>
+
+        <!-- Kontak -->
+        <div>
+          <h4 class="text-white font-bold text-sm mb-3">WhatsApp Resmi Admin</h4>
+          <p class="text-xs text-slate-400 mb-3">Klik tombol di bawah untuk langsung terhubung ke WhatsApp kami:</p>
+          <a href="https://wa.me/6283897731841?text=Halo%20Admin%20DRS%20DIGITAL%2C%20saya%20ingin%20memesan%20layanan." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-drs-teal hover:bg-drs-tealDark text-white text-xs font-extrabold shadow-lg transition-all">
+            <span>💬 WA: 0838-9773-1841</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2">
+        <p>© 2026 DRS DIGITAL. Hak Cipta Dilindungi.</p>
+        <p>Order Resmi Hanya di WhatsApp: 0838-9773-1841</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-over Shopping Cart Drawer (Checkout Eksklusif via WA 083897731841) -->
+  <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Drawer Header -->
+    <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-drs-navy text-white">
+      <div class="flex items-center gap-2.5">
+        <svg class="w-5 h-5 text-teal-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+        <div>
+          <h3 class="font-bold text-base leading-none">Keranjang Pesanan</h3>
+          <span class="text-[11px] text-teal-300">Checkout Langsung ke WA 0838-9773-1841</span>
+        </div>
+      </div>
+      <button onclick="toggleCart(false)" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-200 hover:text-white transition-colors" aria-label="Tutup Keranjang">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Drawer Body -->
+    <div class="flex-1 overflow-y-auto p-5 space-y-5">
+      <div id="cart-items-container" class="space-y-3">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Checkout Details Form -->
+      <div id="checkout-form-box" class="hidden pt-4 border-t border-slate-200 space-y-3.5">
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium">
+          🔒 Pemesanan & konfirmasi pembayaran dilakukan langsung dengan Admin di WhatsApp <strong>0838-9773-1841</strong>.
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nama Pemesan *</label>
+          <input type="text" id="checkout-name" placeholder="Nama lengkap / panggilan Anda" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-drs-teal" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Target / Detail Pesanan *</label>
+          <textarea id="checkout-target" rows="2" placeholder="Contoh: Email CapCut / Username IG / Judul Skripsi / Tipe HP" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-drs-teal"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drawer Footer -->
+    <div id="cart-footer" class="hidden p-5 border-t border-slate-200 bg-slate-50 space-y-3">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-slate-600 font-semibold">Total Estimasi Pesanan</span>
+        <span id="cart-total-price" class="text-lg font-black text-drs-navy">Rp 0</span>
+      </div>
+      <button onclick="checkoutViaWhatsApp()" class="btn-shimmer w-full py-3.5 px-4 rounded-2xl bg-drs-teal hover:bg-drs-tealDark text-white font-extrabold text-sm shadow-md flex items-center justify-center gap-2 transition-all active:scale-95">
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+        </svg>
+        <span>Beli & Kirim ke WA (0838-9773-1841)</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- JavaScript Logic -->
+  <script>
+    // NOMOR WHATSAPP RESMI DRS DIGITAL (083897731841 -> Format Internasional 6283897731841)
+    const ADMIN_WA = "6283897731841";
+    const ADMIN_WA_DISPLAY = "0838-9773-1841";
+
+    // Katalog Lengkap DRS DIGITAL
+    const products = [
+      // 1. Kategori: CapCut Pro
+      {
+        id: "cc-sharing-1m",
+        category: "capcut",
+        badge: "CapCut Pro",
+        badgeColor: "bg-drs-navy text-white",
+        icon: "🎬",
+        title: "CapCut Pro Sharing (1 Bulan)",
+        desc: "Akses semua fitur Pro, efek premium, AI auto-caption, tanpa watermark. Akun dari admin, garansi penuh 30 hari.",
+        warranty: "Garansi 30 Hari",
+        variants: [
+          { name: "1 Bulan (3 User)", price: 15000 },
+          { name: "1 Bulan (2 User Anti Limit)", price: 22000 }
+        ]
+      },
+      {
+        id: "cc-private-1m",
+        category: "capcut",
+        badge: "Best Seller",
+        badgeColor: "bg-amber-500 text-white",
+        icon: "👑",
+        title: "CapCut Pro Private (1 Bulan)",
+        desc: "Akun khusus milik sendiri (pribadi), lebih stabil, bebas atur proyek cloud sendiri. Bisa pakai email sendiri atau dari admin.",
+        warranty: "Garansi Full Private",
+        variants: [
+          { name: "Akun Dari Admin (1 Bulan)", price: 35000 },
+          { name: "Invite Email Sendiri (1 Bulan)", price: 40000 }
+        ]
+      },
+      {
+        id: "cc-private-1y",
+        category: "capcut",
+        badge: "Hemat Kreator",
+        badgeColor: "bg-drs-teal text-white",
+        icon: "💎",
+        title: "CapCut Pro Tahunan (1 Tahun)",
+        desc: "Langganan jangka panjang untuk konten kreator & editor profesional. Bebas ribet perpanjang setiap bulan.",
+        warranty: "Garansi 12 Bulan",
+        variants: [
+          { name: "Sharing 1 Tahun", price: 95000 },
+          { name: "Private 1 Tahun", price: 245000 }
+        ]
+      },
+
+      // 2. Kategori: Nomor Virtual & Jasa Daftar WA
+      {
+        id: "nokos-indo",
+        category: "nokos",
+        badge: "Nokos & WA",
+        badgeColor: "bg-drs-teal text-white",
+        icon: "🇮🇩",
+        title: "Nomor Virtual (Nokos) Indonesia +62",
+        desc: "Nomor virtual fresh khusus verifikasi OTP WhatsApp atau Telegram. Cocok untuk akun kedua, jualan online, & bisnis.",
+        warranty: "Garansi OTP Masuk",
+        variants: [
+          { name: "Nokos Telegram (+62)", price: 10000 },
+          { name: "Nokos WhatsApp (+62)", price: 12000 }
+        ]
+      },
+      {
+        id: "nokos-luar",
+        category: "nokos",
+        badge: "Nokos Luar Negeri",
+        badgeColor: "bg-drs-navy text-white",
+        icon: "🌍",
+        title: "Nomor Virtual Luar Negeri (USA / UK / MY)",
+        desc: "Nokos internasional untuk verifikasi WhatsApp luar negeri, kebutuhan bisnis global, maupun privasi ekstra.",
+        warranty: "Garansi OTP Masuk",
+        variants: [
+          { name: "Malaysia (+60)", price: 15000 },
+          { name: "USA / Kanada (+1)", price: 18000 },
+          { name: "United Kingdom (+44)", price: 22000 }
+        ]
+      },
+      {
+        id: "jasa-daftar-wa",
+        category: "nokos",
+        badge: "Terima Beres",
+        badgeColor: "bg-amber-500 text-white",
+        icon: "✅",
+        title: "Jasa Daftar & Aktivasi WA Anti-Banned",
+        desc: "Terima beres! Kami bantu registrasi WA Personal / WA Bisnis, setting verifikasi 2 langkah, dan panduan agar awet.",
+        warranty: "Panduan & Garansi Awal",
+        variants: [
+          { name: "WA Personal (Nomor Indo)", price: 25000 },
+          { name: "WA Bisnis (Nomor Indo)", price: 30000 },
+          { name: "WA Bisnis (Nomor Luar)", price: 35000 }
+        ]
+      },
+
+      // 3. Kategori: Jasa Tambah Followers
+      {
+        id: "fol-instagram",
+        category: "sosmed",
+        badge: "Sosmed Booster",
+        badgeColor: "bg-drs-teal text-white",
+        icon: "📸",
+        title: "Jasa Tambah Followers Instagram",
+        desc: "Tingkatkan kredibilitas akun bisnis & personal Anda. Aman tanpa password, cukup kirim username IG saja.",
+        warranty: "Garansi Refill 30 Hari",
+        variants: [
+          { name: "500 Followers Mix HQ", price: 15000 },
+          { name: "1.000 Followers Mix HQ", price: 28000 },
+          { name: "1.000 Followers Indo Aktif", price: 55000 }
+        ]
+      },
+      {
+        id: "fol-tiktok",
+        category: "sosmed",
+        badge: "Populer TikTok",
+        badgeColor: "bg-drs-navy text-white",
+        icon: "🎵",
+        title: "Jasa Tambah Followers & Views TikTok",
+        desc: "Syarat Live TikTok & keranjang kuning cepat terpenuhi. Permanen dan diproses secara bertahap.",
+        warranty: "Garansi Refill 30 Hari",
+        variants: [
+          { name: "500 Followers TikTok", price: 20000 },
+          { name: "1.000 Followers TikTok", price: 38000 },
+          { name: "10.000 Views + 500 Likes", price: 15000 }
+        ]
+      },
+      {
+        id: "fol-shopee-yt",
+        category: "sosmed",
+        badge: "Shopee & YouTube",
+        badgeColor: "bg-amber-500 text-white",
+        icon: "🛍️",
+        title: "Followers Shopee & Subscriber YouTube",
+        desc: "Tingkatkan kepercayaan pembeli di toko Shopee atau kejar syarat monetisasi channel YouTube Anda.",
+        warranty: "Aman Tanpa Password",
+        variants: [
+          { name: "500 Followers Toko Shopee", price: 22000 },
+          { name: "1.000 Likes IG / TikTok", price: 12000 },
+          { name: "500 Subscriber YouTube", price: 75000 }
+        ]
+      },
+
+      // 4. Kategori: Jasa Pembuatan Skripsi & Tugas Akhir (BARU)
+      {
+        id: "skripsi-web-spk",
+        category: "skripsi",
+        badge: "Skripsi & TA",
+        badgeColor: "bg-amber-500 text-white",
+        icon: "🎓",
+        title: "Jasa Pembuatan Aplikasi Skripsi (Web / SPK / AI)",
+        desc: "Pembuatan sistem informasi, SPK (SAW, TOPSIS, AHP), Data Mining, atau Machine Learning untuk skripsi. Lengkap dengan bimbingan alur kode sampai ACC!",
+        warranty: "Revisi Sampai ACC & Bimbingan",
+        variants: [
+          { name: "Aplikasi Web Sistem Informasi", price: 650000 },
+          { name: "Web SPK / Data Mining / AI", price: 850000 },
+          { name: "Revisi / Perbaikan Bug Skripsi", price: 250000 }
+        ]
+      },
+      {
+        id: "skripsi-mobile-iot",
+        category: "skripsi",
+        badge: "Android & IoT",
+        badgeColor: "bg-drs-navy text-white",
+        icon: "📲",
+        title: "Aplikasi Skripsi Android & Project IoT",
+        desc: "Pembuatan aplikasi mobile Android (Flutter/Java/Kotlin) atau integrasi sensor IoT (ESP32/Arduino) dengan dashboard web monitoring.",
+        warranty: "Full Source Code + Panduan",
+        variants: [
+          { name: "Aplikasi Android Skripsi", price: 850000 },
+          { name: "Sistem IoT + Dashboard Web", price: 950000 }
+        ]
+      },
+
+      // 5. Kategori: Jasa Pembuatan Website & Project IT (BARU)
+      {
+        id: "web-umkm-toko",
+        category: "website",
+        badge: "Website Bisnis",
+        badgeColor: "bg-drs-teal text-white",
+        icon: "🌐",
+        title: "Jasa Pembuatan Website Company Profile & Toko Online",
+        desc: "Website modern, responsif di HP & laptop, cepat diakses, SEO-friendly, dan terintegrasi langsung dengan WhatsApp order.",
+        warranty: "Free Maintenance & Panduan Admin",
+        variants: [
+          { name: "Landing Page / UMKM", price: 450000 },
+          { name: "Website Company Profile", price: 750000 },
+          { name: "Website Toko Online / E-Commerce", price: 1100000 }
+        ]
+      },
+      {
+        id: "project-it-custom",
+        category: "website",
+        badge: "Project IT & Bot",
+        badgeColor: "bg-drs-navy text-white",
+        icon: "⚙️",
+        title: "Jasa Project IT Custom, Kasir (POS) & Bot WA",
+        desc: "Pembuatan sistem kasir berbasis web, bot WhatsApp otomatis, bot Telegram, maupun tugas pemrograman kuliah.",
+        warranty: "Garansi Berjalan Normal",
+        variants: [
+          { name: "Tugas Kuliah Coding / Web", price: 200000 },
+          { name: "Bot WhatsApp / Telegram Auto", price: 350000 },
+          { name: "Sistem Kasir / POS Custom", price: 900000 }
+        ]
+      },
+
+      // 6. Kategori: Jasa Servis HP
+      {
+        id: "servis-lcd-baterai",
+        category: "servis",
+        badge: "Servis Hardware",
+        badgeColor: "bg-drs-navy text-white",
+        icon: "📱",
+        title: "Paket Ganti LCD / Baterai Smartphone",
+        desc: "Pemasangan presisi, lem rapi, layar responsif, dan baterai awet. Konsultasi & booking jadwal pengerjaan langsung via WA.",
+        warranty: "Garansi Part 30 Hari",
+        variants: [
+          { name: "Ganti Baterai (Mulai)", price: 110000 },
+          { name: "Ganti LCD (Mulai)", price: 180000 }
+        ]
+      },
+      {
+        id: "servis-software",
+        category: "servis",
+        badge: "Servis Software",
+        badgeColor: "bg-drs-teal text-white",
+        icon: "💻",
+        title: "Flashing, Bootloop & Buka Lupa Pola / FRP",
+        desc: "Solusi HP stuck logo, lupa sandi layar, atau terkunci akun Google (FRP). Bisa dikerjakan di tempat atau via remote jarak jauh.",
+        warranty: "Garansi Normal Kembali",
+        variants: [
+          { name: "Flashing / Update OS", price: 75000 },
+          { name: "Buka Lupa Pola / FRP", price: 85000 }
+        ]
+      }
+    ];
+
+    let activeCategory = "all";
+    let selectedVariants = {};
+    let cart = [];
+
+    products.forEach(p => {
+      selectedVariants[p.id] = 0;
+    });
+
+    function formatRupiah(num) {
+      return "Rp " + num.toLocaleString("id-ID");
+    }
+
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const bgClass = type === "success" ? "bg-drs-navy text-white border-drs-teal" : "bg-amber-600 text-white border-amber-300";
+      toast.className = `${bgClass} border-l-4 px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold flex items-center justify-between gap-3 transition-all duration-300 transform translate-y-2 opacity-0`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove("translate-y-2", "opacity-0");
+      });
+
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = "cat-btn active shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all bg-drs-navy text-white shadow-sm";
+        } else {
+          btn.className = "cat-btn shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:border-drs-teal";
+        }
+      });
+      renderProducts();
+    }
+
+    function jumpToCategory(cat) {
+      setCategory(cat);
+      document.getElementById("katalog").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetFilters() {
+      document.getElementById("search-input").value = "";
+      setCategory("all");
+    }
+
+    function changeVariant(productId, variantIndex) {
+      selectedVariants[productId] = parseInt(variantIndex, 10);
+      const product = products.find(p => p.id === productId);
+      const priceEl = document.getElementById(`price-${productId}`);
+      if (product && priceEl) {
+        priceEl.textContent = formatRupiah(product.variants[selectedVariants[productId]].price);
+      }
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("product-grid");
+      const emptyState = document.getElementById("empty-state");
+      const keyword = document.getElementById("search-input").value.toLowerCase().trim();
+
+      const filtered = products.filter(p => {
+        const matchCat = activeCategory === "all" || p.category === activeCategory;
+        const matchSearch =
+          p.title.toLowerCase().includes(keyword) ||
+          p.desc.toLowerCase().includes(keyword) ||
+          p.variants.some(v => v.name.toLowerCase().includes(keyword));
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      grid.innerHTML = filtered.map((product, index) => {
+        const vIdx = selectedVariants[product.id] || 0;
+        const currentVariant = product.variants[vIdx];
+
+        return `
+          <article style="animation-delay: ${index * 45}ms" class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-soft hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <!-- Card Top -->
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-center text-2xl shrink-0">
+                  ${product.icon}
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold ${product.badgeColor}">
+                  ${product.badge}
+                </span>
+              </div>
+
+              <!-- Title & Desc -->
+              <h3 class="text-lg font-extrabold text-drs-navy leading-snug">${product.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-500 mt-2 leading-relaxed">${product.desc}</p>
+
+              <!-- Warranty Tag -->
+              <div class="inline-flex items-center gap-1.5 mt-3 px-2.5 py-1 rounded-lg bg-teal-50 text-drs-teal text-xs font-bold">
+                <span>🛡️</span>
+                <span>${product.warranty}</span>
+              </div>
+
+              <!-- Variant Selector -->
+              <div class="mt-4">
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Pilih Paket / Varian:</label>
+                <select onchange="changeVariant('${product.id}', this.value)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-drs-navy focus:outline-none focus:ring-2 focus:ring-drs-teal">
+                  ${product.variants.map((v, idx) => `
+                    <option value="${idx}" ${idx === vIdx ? "selected" : ""}>${v.name} — ${formatRupiah(v.price)}</option>
+                  `).join("")}
+                </select>
+              </div>
+            </div>
+
+            <!-- Price & Exclusive WA Actions -->
+            <div class="pt-5 mt-5 border-t border-slate-100">
+              <div class="flex items-baseline justify-between mb-3.5">
+                <span class="text-xs text-slate-400 font-semibold">Estimasi Harga</span>
+                <span id="price-${product.id}" class="text-xl font-black text-drs-navy">${formatRupiah(currentVariant.price)}</span>
+              </div>
+
+              <div class="grid grid-cols-5 gap-2">
+                <button onclick="addToCart('${product.id}')" class="col-span-2 px-2.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-drs-navy font-bold text-xs flex items-center justify-center transition-all active:scale-95" title="Tambah ke Keranjang">
+                  <span>+ Keranjang</span>
+                </button>
+                <button onclick="quickOrderWA('${product.id}')" class="col-span-3 btn-shimmer px-3 py-2.5 rounded-xl bg-drs-teal hover:bg-drs-tealDark text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-sm transition-all active:scale-95">
+                  <span>Beli di WA</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      const vIdx = selectedVariants[productId] || 0;
+      const variant = product.variants[vIdx];
+      const cartKey = `${productId}__${vIdx}`;
+
+      const existing = cart.find(item => item.key === cartKey);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key: cartKey,
+          title: product.title,
+          variantName: variant.name,
+          price: variant.price,
+          qty: 1
+        });
+      }
+
+      updateCartUI();
+      showToast(`✓ "${product.title}" masuk ke keranjang`);
+    }
+
+    function updateQty(cartKey, delta) {
+      const idx = cart.findIndex(i => i.key === cartKey);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById("cart-badge");
+      const container = document.getElementById("cart-items-container");
+      const formBox = document.getElementById("checkout-form-box");
+      const footer = document.getElementById("cart-footer");
+      const totalEl = document.getElementById("cart-total-price");
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      badge.textContent = totalQty;
+      totalEl.textContent = formatRupiah(totalPrice);
+
+      if (cart.length === 0) {
+        formBox.classList.add("hidden");
+        footer.classList.add("hidden");
+        container.innerHTML = `
+          <div class="text-center py-12">
+            <div class="text-4xl mb-3">🛒</div>
+            <h4 class="font-bold text-drs-navy">Keranjang Masih Kosong</h4>
+            <p class="text-xs text-slate-500 mt-1 max-w-xs mx-auto">Pilih layanan CapCut Pro, Nokos WA, Followers, Skripsi IT, Website, atau Servis HP terlebih dahulu.</p>
+            <button onclick="toggleCart(false)" class="mt-4 px-4 py-2 rounded-xl bg-drs-teal text-white text-xs font-bold">Lihat Layanan</button>
+          </div>
+        `;
+        return;
+      }
+
+      formBox.classList.remove("hidden");
+      footer.classList.remove("hidden");
+
+      container.innerHTML = cart.map(item => `
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="font-bold text-xs sm:text-sm text-drs-navy truncate">${item.title}</div>
+            <div class="text-xs text-slate-500 mt-0.5">${item.variantName}</div>
+            <div class="text-xs font-extrabold text-drs-teal mt-1">${formatRupiah(item.price * item.qty)}</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0 bg-white border border-slate-200 rounded-xl p-1">
+            <button onclick="updateQty('${item.key}', -1)" class="w-6 h-6 rounded-lg hover:bg-slate-100 font-bold text-drs-navy flex items-center justify-center">-</button>
+            <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+            <button onclick="updateQty('${item.key}', 1)" class="w-6 h-6 rounded-lg hover:bg-slate-100 font-bold text-drs-navy flex items-center justify-center">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleCart(open) {
+      const overlay = document.getElementById("cart-overlay");
+      const drawer = document.getElementById("cart-drawer");
+      if (open) {
+        overlay.classList.remove("hidden");
+        requestAnimationFrame(() => drawer.classList.remove("translate-x-full"));
+      } else {
+        drawer.classList.add("translate-x-full");
+        setTimeout(() => overlay.classList.add("hidden"), 250);
+      }
+    }
+
+    // Direct Order ke WhatsApp 083897731841
+    function quickOrderWA(productId) {
+      const product = products.find(p => p.id === productId);
+      const vIdx = selectedVariants[productId] || 0;
+      const variant = product.variants[vIdx];
+
+      const message = [
+        "Halo Admin *DRS DIGITAL* 👋",
+        "Saya ingin memesan layanan berikut:",
+        "",
+        `• *Layanan:* ${product.title}`,
+        `• *Paket:* ${variant.name}`,
+        `• *Estimasi Harga:* ${formatRupiah(variant.price)}`,
+        "",
+        "Mohon info proses & instruksi selanjutnya ya kak. Terima kasih 🙏"
+      ].join("\n");
+
+      window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    }
+
+    // Checkout Keranjang Eksklusif ke WhatsApp 083897731841
+    function checkoutViaWhatsApp() {
+      const name = document.getElementById("checkout-name").value.trim();
+      const target = document.getElementById("checkout-target").value.trim();
+
+      if (!name || !target) {
+        showToast("⚠️ Mohon isi Nama dan Detail/Target pesanan terlebih dahulu", "warn");
+        return;
+      }
+
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const itemLines = cart.map((item, idx) =>
+        `${idx + 1}. *${item.title}* (${item.variantName}) x${item.qty} = ${formatRupiah(item.price * item.qty)}`
+      ).join("\n");
+
+      const message = [
+        "Halo Admin *DRS DIGITAL* 👋",
+        "Saya ingin order pesanan berikut via WhatsApp:",
+        "",
+        itemLines,
+        "",
+        `*Total Estimasi:* ${formatRupiah(totalPrice)}`,
+        `*Nama Pemesan:* ${name}`,
+        `*Detail / Target:* ${target}`,
+        "",
+        "Mohon konfirmasi pesanan saya ya kak. Terima kasih 🙏"
+      ].join("\n");
+
+      window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    }
+
+    // Submit Konsultasi Skripsi & Project IT ke WA 083897731841
+    function submitProjectToWA(e) {
+      e.preventDefault();
+      const name = document.getElementById("proj-name").value.trim();
+      const type = document.getElementById("proj-type").value;
+      const tech = document.getElementById("proj-tech").value.trim() || "Bebas / Rekomendasi Admin";
+      const deadline = document.getElementById("proj-deadline").value.trim() || "Fleksibel";
+      const desc = document.getElementById("proj-desc").value.trim();
+
+      const message = [
+        "Halo Tim Developer *DRS DIGITAL* 🎓💻",
+        "Saya ingin konsultasi & order pembuatan project:",
+        "",
+        `• *Nama:* ${name}`,
+        `• *Jenis Project:* ${type}`,
+        `• *Teknologi:* ${tech}`,
+        `• *Target Deadline:* ${deadline}`,
+        `• *Judul / Deskripsi Fitur:* ${desc}`,
+        "",
+        "Mohon info estimasi biaya dan waktu pengerjaannya ya kak. Terima kasih 🙏"
+      ].join("\n");
+
+      window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    }
+
+    // Smartphone Repair Estimator & Submit ke WA 083897731841
+    const repairEstimates = {
+      lcd: { price: "Rp 180.000 – Rp 450.000", time: "± 45 – 60 Menit (Bisa Ditunggu)" },
+      baterai: { price: "Rp 110.000 – Rp 220.000", time: "± 30 – 45 Menit (Bisa Ditunggu)" },
+      charger: { price: "Rp 85.000 – Rp 165.000", time: "± 45 Menit (Bisa Ditunggu)" },
+      software: { price: "Rp 75.000 – Rp 150.000", time: "± 30 – 60 Menit (Bisa Remote)" },
+      matot: { price: "Rp 150.000 – Rp 400.000", time: "1 – 2 Hari (Cek Jalur & IC)" },
+      speaker: { price: "Rp 75.000 – Rp 150.000", time: "± 30 – 45 Menit (Bisa Ditunggu)" }
+    };
+
+    function updateRepairEstimate() {
+      const issue = document.getElementById("hp-issue").value;
+      const brand = document.getElementById("hp-brand").value;
+      const data = repairEstimates[issue] || repairEstimates.lcd;
+
+      let priceText = data.price;
+      if (brand === "iPhone (Apple)") {
+        priceText = "Mulai Rp 250.000 (Tergantung Seri iPhone)";
+      }
+
+      document.getElementById("estimate-price").textContent = priceText;
+      document.getElementById("estimate-time").textContent = data.time;
+    }
+
+    function submitRepairToWA(e) {
+      e.preventDefault();
+      const brand = document.getElementById("hp-brand").value;
+      const model = document.getElementById("hp-model").value.trim();
+      const issueSelect = document.getElementById("hp-issue");
+      const issueText = issueSelect.options[issueSelect.selectedIndex].text;
+      const customer = document.getElementById("hp-customer").value.trim();
+      const method = document.getElementById("hp-method").value;
+      const notes = document.getElementById("hp-notes").value.trim() || "-";
+      const estPrice = document.getElementById("estimate-price").textContent;
+
+      const message = [
+        "Halo Teknisi *DRS DIGITAL* 🔧",
+        "Saya ingin konsultasi & booking servis HP:",
+        "",
+        `• *Nama:* ${customer}`,
+        `• *Merek & Tipe HP:* ${brand} - ${model}`,
+        `• *Keluhan:* ${issueText}`,
+        `• *Estimasi Web:* ${estPrice}`,
+        `• *Metode Layanan:* ${method}`,
+        `• *Catatan:* ${notes}`,
+        "",
+        "Mohon info ketersediaan sparepart dan jadwal pengerjaannya ya bang. Terima kasih 🙏"
+      ].join("\n");
+
+      window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    }
+
+    // FAQ Toggle
+    function toggleFaq(index) {
+      const body = document.getElementById(`faq-body-${index}`);
+      const icon = document.getElementById(`faq-icon-${index}`);
+      const isHidden = body.classList.contains("hidden");
+      if (isHidden) {
+        body.classList.remove("hidden");
+        icon.textContent = "−";
+      } else {
+        body.classList.add("hidden");
+        icon.textContent = "+";
+      }
+    }
+
+    // =========================================================================
+    // ANIMASI DINAMIS SAAT BERGESER (SCROLL-LINKED LOGO, PARALLAX, 3D TILT & REVEAL)
+    // =========================================================================
+    function initScrollAndLogoAnimations() {
+      const navLogoWrapper = document.getElementById("nav-logo-wrapper");
+      const navTechRing = document.getElementById("nav-tech-ring");
+      const heroOuterRing = document.getElementById("hero-outer-ring");
+      const scrollProgress = document.getElementById("scroll-progress");
+      const mainNavbar = document.getElementById("main-navbar");
+      const heroOrb1 = document.getElementById("hero-orb-1");
+      const heroOrb2 = document.getElementById("hero-orb-2");
+
+      // 1. Animasi Logo & Navbar saat halaman digeser (Scroll Event)
+      window.addEventListener("scroll", () => {
+        const scrollY = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? (scrollY / docHeight) * 100 : 0;
+
+        // Update top gradient progress bar
+        if (scrollProgress) {
+          scrollProgress.style.width = `${progress}%`;
+        }
+
+        // Rotasi ring sirkuit pada logo mengikuti posisi scroll
+        const rotationDeg = (scrollY * 0.28) % 360;
+        if (navTechRing) {
+          navTechRing.style.transformOrigin = "70px 70px";
+          navTechRing.style.transform = `rotate(${rotationDeg}deg)`;
+        }
+        if (heroOuterRing) {
+          heroOuterRing.style.transformOrigin = "70px 70px";
+          heroOuterRing.style.transform = `rotate(${-rotationDeg * 1.2}deg)`;
+        }
+
+        // Efek pergeseran dinamis (sway + scale + glow) pada kotak logo navbar saat scroll
+        if (navLogoWrapper && mainNavbar) {
+          if (scrollY > 35) {
+            const subtleTilt = Math.sin(scrollY * 0.015) * 6;
+            navLogoWrapper.style.transform = `scale(0.92) rotate(${subtleTilt}deg)`;
+            navLogoWrapper.classList.add("shadow-glow-teal", "border-drs-teal/60");
+            mainNavbar.classList.add("shadow-md", "bg-white/95");
+          } else {
+            navLogoWrapper.style.transform = "scale(1) rotate(0deg)";
+            navLogoWrapper.classList.remove("shadow-glow-teal", "border-drs-teal/60");
+            mainNavbar.classList.remove("shadow-md");
+          }
+        }
+
+        // Efek Parallax lembut pada cahaya background hero
+        if (heroOrb1 && heroOrb2 && scrollY < 900) {
+          heroOrb1.style.transform = `translate3d(${scrollY * 0.08}px, ${scrollY * 0.15}px, 0)`;
+          heroOrb2.style.transform = `translate3d(${-scrollY * 0.06}px, ${-scrollY * 0.12}px, 0)`;
+        }
+      }, { passive: true });
+
+      // 2. Efek 3D Tilt Interaktif pada Kartu Logo Hero saat kursor digeser
+      const heroCard = document.getElementById("hero-logo-3d");
+      if (heroCard) {
+        heroCard.addEventListener("mousemove", (e) => {
+          const rect = heroCard.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -5;
+          const rotateY = ((x - centerX) / centerX) * 5;
+          heroCard.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+
+        heroCard.addEventListener("mouseleave", () => {
+          heroCard.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg)";
+        });
+      }
+
+      // 3. Scroll Reveal Animation untuk setiap section
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll(".reveal-item").forEach(el => observer.observe(el));
+    }
+
+    // Initial Render
+    renderProducts();
+    updateCartUI();
+    initScrollAndLogoAnimations();
+  </script>
+</body>
+</html>
